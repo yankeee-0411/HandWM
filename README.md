@@ -16,6 +16,7 @@ Jiwen Lu<sup>1</sup>
 
 <sup>\*</sup>Project leader
 
+[![Project Page](https://img.shields.io/badge/Project-Page-2e5c4a?logo=googlechrome&logoColor=white)](https://yankeee-0411.github.io/HandWM/)
 [![Paper](https://img.shields.io/badge/Paper-Preprint-b31b1b)](#citation)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-ffcc4d)](https://huggingface.co/Louis0411/HandWM)
 [![ModelScope](https://img.shields.io/badge/ModelScope-Checkpoints-624aff)](https://modelscope.cn/models/Louis0411/HandWM)
