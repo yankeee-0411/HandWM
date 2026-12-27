@@ -18,6 +18,7 @@ Jiwen Lu<sup>1</sup>
 
 [![Project Page](https://img.shields.io/badge/Project-Page-2e5c4a?logo=googlechrome&logoColor=white)](https://yankeee-0411.github.io/HandWM/)
 [![Paper](https://img.shields.io/badge/Paper-Preprint-b31b1b)](#citation)
+[![Video](https://img.shields.io/badge/Video-5%3A20-ff4f00?logo=youtube&logoColor=white)](https://yankeee-0411.github.io/HandWM/#video)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-ffcc4d)](https://huggingface.co/Louis0411/HandWM)
 [![ModelScope](https://img.shields.io/badge/ModelScope-Checkpoints-624aff)](https://modelscope.cn/models/Louis0411/HandWM)
 [![Base model](https://img.shields.io/badge/%F0%9F%A4%97%20Base%20model-CogVideoX--5B--I2V-ffcc4d)](https://huggingface.co/zai-org/CogVideoX-5b-I2V)
@@ -30,6 +31,14 @@ Jiwen Lu<sup>1</sup>
 **TL;DR.** **HandWM** separates *what happens* from *how it looks*: a physics simulator evolves the 3D hand and object under contact, and a video model renders the result.
 The two are linked by **PASC** (Pixel-Aligned Surface Conditioning), which rasterizes the future hand-object surfaces into the target view.
 On DexYCB s0, FVD drops from 32.2 to **16.9** and hand-pose MPJPE from 31.1 to **21.5 mm** relative to released PAM.
+
+<p align="center">
+  <a href="https://yankeee-0411.github.io/HandWM/#video"><img src="assets/HandWM_presentation_v2_poster.jpg" width="100%" alt="Watch the HandWM presentation video"></a>
+</p>
+
+<p align="center">
+  <sub>Click to watch the narrated presentation (5:20), or <a href="assets/HandWM_presentation_v2.mp4">open the video file</a>.</sub>
+</p>
 
 ```text
 I0 + hand controls ──► interaction dynamics ──► 3D states S_1:T ──► PASC ──► observation model ──► video
@@ -278,6 +287,7 @@ The archived simulation runs differ from the shipped pipeline in a few [document
 ├── airgrab_probes/              # hand2world/, egohoi/
 ├── hamer/, RealVDeblur/         # third-party forks
 ├── scripts/                     # smoke_test.sh, setup_sim_env.sh
+├── assets/                      # presentation video and preview image
 └── REPRODUCE.md, NOTICE.md, LICENSE
 ```
 
