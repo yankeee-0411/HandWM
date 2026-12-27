@@ -17,6 +17,8 @@ Jiwen Lu<sup>1</sup>
 <sup>\*</sup>Project leader
 
 [![Paper](https://img.shields.io/badge/Paper-Preprint-b31b1b)](#citation)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-ffcc4d)](https://huggingface.co/Louis0411/HandWM)
+[![ModelScope](https://img.shields.io/badge/ModelScope-Checkpoints-624aff)](https://modelscope.cn/models/Louis0411/HandWM)
 [![Base model](https://img.shields.io/badge/%F0%9F%A4%97%20Base%20model-CogVideoX--5B--I2V-ffcc4d)](https://huggingface.co/zai-org/CogVideoX-5b-I2V)
 [![Python](https://img.shields.io/badge/Python-3.10-3776ab?logo=python&logoColor=white)](#installation)
 [![Reproduce](https://img.shields.io/badge/Guide-REPRODUCE.md-2e5c4a)](REPRODUCE.md)
@@ -103,13 +105,22 @@ No weights or datasets are stored in the repository, only small demo clips. Down
 | Asset | Needed for | Location |
 |---|---|---|
 | [CogVideoX-5B-I2V](https://huggingface.co/zai-org/CogVideoX-5b-I2V) (formerly under `THUDM`) | all training and inference | `handwm/ckpts/CogVideoX-5b-I2V/` |
-| HandWM checkpoints: DexYCB main model, three Table 3 ablations, OakInk2 model | inference and evaluation | `handwm/exps/<run>/checkpoint-8000/`; run names in [`REPRODUCE.md`](REPRODUCE.md#1-weights) |
+| HandWM checkpoints ([Hugging Face](https://huggingface.co/Louis0411/HandWM) · [ModelScope](https://modelscope.cn/models/Louis0411/HandWM)): DexYCB main model, three Table 3 ablations, OakInk2 model, about 15 GB each | inference and evaluation | `handwm/exps/<run>/checkpoint-8000/`; run names in [`REPRODUCE.md`](REPRODUCE.md#1-weights) |
 | [PAM](https://github.com/GasaiYU/PAM) checkpoints (`dexycb_all_cond`, `oakink2_all_cond`) | baseline rows | `handwm/ckpts/` |
 | [HaMeR](https://github.com/geopavlakos/hamer) checkpoint | MPJPE | `hamer/_DATA/` |
 | [MANO](https://mano.is.tue.mpg.de) (registration required) | MPJPE, PASC rendering, simulation | `hamer/_DATA/data/mano/`; for simulation, `mano_models/` in the DexYCB root |
 | [TRELLIS.2](https://huggingface.co/microsoft/TRELLIS.2-4B), Grounding DINO, SAM 2.1, [WiLoR](https://github.com/rolpotamias/WiLoR) | interaction dynamics | [details](handwm_interaction/README.md#external-data-and-models) |
 | [DexYCB](https://dex-ycb.github.io/) s0: 6,400 training / 1,600 validation clips | Tables 1 and 3, simulation | `handwm/data/dexycb/` |
 | [OakInk-v2](https://huggingface.co/datasets/kelvin34501/OakInk-v2): 3,000 training / 1,600 evaluation clips | Table 2 | `handwm/data/OakInk-v2/` |
+
+Download the HandWM checkpoints straight into `handwm/exps/`. This gets the main model; drop `--include` for all five (about 70 GB):
+
+```bash
+cd handwm
+hf download Louis0411/HandWM --include "20260915_160126_dexycb_correspondence_orig/*" --local-dir exps
+# or from ModelScope
+modelscope download Louis0411/HandWM --include "20260915_160126_dexycb_correspondence_orig/*" --local-dir exps
+```
 
 Metric weights (SpaTracker, I3D, ZoeDepth, FID Inception), DepthCrafter and RealVDeblur are listed in [`REPRODUCE.md`](REPRODUCE.md#1-weights). One script checks the base model, I3D and LPIPS weights against SHA-256 sums and downloads whatever is missing:
 
@@ -319,4 +330,4 @@ We build on [PAM](https://github.com/GasaiYU/PAM), [CogVideoX](https://github.co
 
 ## License
 
-Code: [Apache-2.0](LICENSE). Third-party components keep their upstream licenses, listed in [NOTICE.md](NOTICE.md). Model weights and datasets are not redistributed and keep their own terms; in particular, MANO requires registration and WiLoR weights are CC BY-NC-ND.
+Code: [Apache-2.0](LICENSE). Third-party components keep their upstream licenses, listed in [NOTICE.md](NOTICE.md). The HandWM checkpoints contain CogVideoX-5B-I2V weights and fall under the [CogVideoX License](https://huggingface.co/zai-org/CogVideoX-5b-I2V/blob/main/LICENSE), which requires registration for commercial use. Other model weights and datasets are not redistributed and keep their own terms; in particular, MANO requires registration and WiLoR weights are CC BY-NC-ND.

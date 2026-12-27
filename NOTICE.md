@@ -6,7 +6,7 @@ remain under their upstream licenses (files under the respective directories):
 | Component | Upstream | License | In this release |
 |---|---|---|---|
 | PAM (CVPR 2026) | github.com/GasaiYU/PAM | Apache-2.0 | the `handwm/` directory is a fork of the PAM codebase |
-| CogVideoX (THUDM) | github.com/THUDM/CogVideoX | Apache-2.0 | base model weights (external download) |
+| CogVideoX (THUDM) | github.com/THUDM/CogVideoX | code Apache-2.0; 5B weights under the CogVideoX License | base model weights (external download); also contained in the released HandWM checkpoints |
 | SpatialTracker (SpaTracker) | github.com/islam053/spatialtracker | upstream license (per file headers) | vendored under `handwm/models/spatracker/` |
 | DepthCrafter (Tencent) | github.com/Tencent/DepthCrafter | upstream license (`handwm/external/DepthCrafter/LICENSE`) | vendored under `handwm/external/DepthCrafter/` |
 | RealVDeblur (OpenImagingLab) | github.com/OpenImagingLab/RealVDeblur | upstream license | `RealVDeblur/` (fork of the official repo + our DexYCB wrappers) |
