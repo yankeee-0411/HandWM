@@ -1,0 +1,70 @@
+# Core dependencies for the `handwm` environment (training, inference, metrics).
+#
+# Verified 2026-12-24 on a clean python 3.10 env (Ubuntu, CUDA 12.8,
+# NVIDIA Blackwell sm_120): all four pipelines (data processing / 1-step
+# training / demo inference / lpips-ssim-psnr-mf metrics) pass end to end.
+# deepspeed and cd-fvd were added afterwards: deepspeed is the version of the
+# original training machine, cd-fvd the only PyPI release. Neither was part of
+# that verification (it trained on a single GPU and did not compute FVD).
+#
+# Install order:
+#   1) PyTorch first, picking the build that matches your GPU:
+#        # Blackwell (sm_120, e.g. B-series / RPBZZZ6) -- REQUIRED, torch>=2.7:
+#        pip install torch==2.7.1+cu128 torchvision==0.22.1+cu128 torchaudio==2.7.1+cu128 \
+#            --index-url https://download.pytorch.org/whl/cu128
+#        # Ampere/Hopper (A100/H100) may instead use the cu121 stack:
+#        pip install torch==2.5.1+cu121 torchvision==0.20.1+cu121 torchaudio==2.5.1+cu121 \
+#            --index-url https://download.pytorch.org/whl/cu121
+#   2) pip install -r requirements-core.txt
+#
+# NOTE: if your user site-packages (~/.local) already contains torch, run pip
+# and all repo entry points with PYTHONNOUSERSITE=1, otherwise pip reports
+# "Requirement already satisfied" and the env ends up empty.
+
+# --- training / inference core ---
+accelerate==1.4.0
+deepspeed==0.16.4  # used by accelerate_configs/deepspeed_*.yaml (training snapshots)
+diffusers==0.32.2
+transformers==4.49.0
+decord==0.6.0
+einops==0.8.0
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pillow==11.1.0
+pandas==2.2.3
+scipy==1.15.2
+scikit-image==0.25.2
+sentencepiece==0.2.0
+protobuf==5.29.4
+safetensors==0.5.3
+tqdm==4.67.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+tensorboard==2.19.0
+wandb==0.19.8
+huggingface-hub==0.29.3
+ftfy==6.3.1
+
+# --- metrics (evaluate_metrics_dexycb.py etc.) ---
+lpips==0.1.4
+pytorch-msssim==1.0.0
+cd-fvd==0.1.1  # evaluate_fvd_dexycb.py
+
+# --- SpaTracker MF chain (image_gen_aux DepthPreprocessor -> ZoeDepth;
+#     the vendored models/spatracker has a wide import surface) ---
+easydict==1.15
+scikit-learn==1.7.2
+matplotlib==3.10.9
+moviepy==2.2.1
+prettytable==3.18.0
+flow-vis==0.1
+timm==1.0.32
+# cupy 14.x requires numpy>=2; pin the 13.x line to keep numpy 1.26.4
+# (the authors' stack)
+cupy-cuda12x==13.4.1
+spandrel==0.4.2
+kornia==0.8.2
+kornia-rs==0.1.14
+
+# --- image-gen-aux is NOT on PyPI; install from its git source ---
+image-gen-aux @ git+https://github.com/huggingface/image_gen_aux.git@45f16379b5c88eeff18ce95e92b3cac578005077

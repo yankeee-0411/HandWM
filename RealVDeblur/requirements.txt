@@ -1,0 +1,11 @@
+# Inference dependencies for RealVDeblur.
+# Tested with Python 3.10 and CUDA 11.8.
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+torch==2.4.0+cu118
+numpy==1.26.4
+opencv-python-headless==4.8.0.76
+Pillow==10.4.0
+einops==0.8.1
+tqdm==4.67.3
+safetensors==0.7.0

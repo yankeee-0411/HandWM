@@ -1,0 +1,11 @@
+# Copy to configs/paths.yaml and edit. Relative entries are resolved against the
+# directory of this file.
+data_root: /path/to/dexycb          # <subject>/<sequence>/meta.yml, calibration/, mano_models/MANO_RIGHT.pkl
+video_root: null                    # full per-frame RGB-D recording; null = data_root
+output_root: ../outputs
+python:                             # interpreter of each environment (see requirements/)
+  sim: /path/to/envs/sim/bin/python
+  trellis2: /path/to/envs/trellis2/bin/python
+  wilor: /path/to/envs/wilor/bin/python
+trellis2_repo: /path/to/TRELLIS.2   # checkout of the TRELLIS.2 repository
+hf_home: null                       # Hugging Face cache; null = library default

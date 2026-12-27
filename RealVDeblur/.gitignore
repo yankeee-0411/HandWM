@@ -1,0 +1,6 @@
+**/__pycache__/
+checkpoints/
+outout/
+outputs/
+*.py[cod]
+.DS_Store

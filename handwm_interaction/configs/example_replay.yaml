@@ -1,0 +1,5 @@
+# Example from images: predicted masks (Grounding DINO + SAM 2), TRELLIS.2 mesh
+# and WiLoR hand; the simulation replays the estimated hand trajectory.
+session: 20200709-subject-01/20200709_142211
+simulation:
+  control: replay

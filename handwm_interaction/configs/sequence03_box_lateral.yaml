@@ -1,0 +1,20 @@
+# Sequence 03 of the simulator-to-observation experiment: lateral approach that
+# touches the box without lifting it.
+#
+# Provenance: the segmentation and simulation values below are the archived
+# experiment settings for this variant (the remaining settings are the package
+# defaults). The record of the individual run is not available to confirm them.
+# That run used a TRELLIS (v1) mesh and dataset masks.
+session: 20200709-subject-01/20200709_142211
+start_frame: 0
+segmentation:
+  source: dexycb
+simulation:
+  control: replan
+  grasp_frame: 33
+  approach_style: source
+  pregrasp_clearance: 0.005
+  approach_lateral: 0.04
+  lift_height: 0.07
+  lift_lateral: [0.06, -0.03]
+  feedforward: false

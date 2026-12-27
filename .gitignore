@@ -1,0 +1,37 @@
+# environments and caches
+__pycache__/
+*.pyc
+.conda/
+wandb/
+logs/
+# data, weights, results (created by the user; see REPRODUCE.md)
+handwm/data/
+handwm/ckpts/
+handwm/checkpoints/
+handwm/exps/
+handwm/eval_res/
+RealVDeblur/checkpoints/
+RealVDeblur/data
+hamer/_DATA/
+handwm/gp9pairs/outputs/
+grasp_pairs/outputs/
+airgrab_probes/**/outputs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.tar.gz
+# credentials and local configuration
+.env
+.env.*
+*AccessKey*
+*accesskey*
+*.pem
+*.key
+.claude/
+# stray editor/os files
+.vscode/
+.idea/
+.DS_Store
+*.swp

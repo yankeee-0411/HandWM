@@ -1,0 +1,16 @@
+# Sequence 01 of the simulator-to-observation experiment: approach, grasp, lift.
+# Settings of the archived run.
+session: 20200709-subject-01/20200709_141754
+start_frame: 8        # the hand is not visible before frame 8; frame 8 is t = 0
+mesh_frame: 0         # the shape was generated from the crop of frame 0
+mesh:
+  decimation_target: 1000000   # face budget, inferred from the archived mesh's face count
+segmentation:
+  source: dexycb      # the archived run used dataset masks; `predicted` is the paper's front end
+simulation:
+  control: replan
+  grasp_frame: 33
+  approach_style: standoff
+  standoff: 0.10
+  pregrasp_clearance: 0.02
+  lift_height: 0.10
